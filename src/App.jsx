@@ -14,8 +14,9 @@ const STAGE_COLOR = {
   "Rejected": "#a34848",
 };
 const PRIORITY_LABEL = { top: "Top priority", normal: "Standard", backup: "Backup" };
+const ELIGIBILITY_LABEL = { eligible: "Eligible", not_eligible: "Not eligible" };
 
-const emptyDraft = () => ({ _id: null, company: "", source: "internal", role: "", ctc: "", priority: "normal", stage: "Applied", nextAction: "", nextDate: "", notes: "" });
+const emptyDraft = () => ({ _id: null, company: "", source: "internal", role: "", ctc: "", priority: "normal", eligibility: "eligible", stage: "Applied", nextAction: "", nextDate: "", notes: "" });
 
 export default function Root() {
   const [loggedIn, setLoggedIn] = useState(api.isLoggedIn());
@@ -206,6 +207,9 @@ function PlacementDashboard({ onLogout }) {
                     {app.priority === "top" && (
                       <div style={{ fontSize: 10, color: "#2d7d4a", fontWeight: 700, marginTop: 6, letterSpacing: "0.03em" }}>★ TOP PRIORITY</div>
                     )}
+                    {app.eligibility === "not_eligible" && (
+                      <div style={{ fontSize: 10, color: "#a34848", fontWeight: 700, marginTop: 4, letterSpacing: "0.03em" }}>NOT ELIGIBLE</div>
+                    )}
 
                     {expanded === app._id && (
                       <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid #232b40" }} onClick={e => e.stopPropagation()}>
@@ -289,6 +293,12 @@ function PlacementDashboard({ onLogout }) {
                 </select>
               </Field>
             </div>
+
+            <Field label="Eligibility">
+              <select value={draft.eligibility} onChange={e => setDraft({ ...draft, eligibility: e.target.value })} style={inputStyle}>
+                {Object.entries(ELIGIBILITY_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </select>
+            </Field>
 
             <div style={{ display: "flex", gap: 10 }}>
               <Field label="Role" style={{ flex: 1 }}>
