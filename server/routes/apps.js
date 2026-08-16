@@ -13,12 +13,12 @@ router.get("/", async (req, res) => {
 
 // Create
 router.post("/", async (req, res) => {
-  const { company, source, role, ctc, priority, stage, nextAction, nextDate, notes } = req.body;
+  const { company, source, role, ctc, priority, eligibility, stage, nextAction, nextDate, notes } = req.body;
   if (!company || !company.trim()) {
     return res.status(400).json({ error: "Company name is required." });
   }
   const app = await Application.create({
-    owner: req.userId, company, source, role, ctc, priority, stage, nextAction, nextDate, notes,
+    owner: req.userId, company, source, role, ctc, priority, eligibility, stage, nextAction, nextDate, notes,
   });
   res.status(201).json(app);
 });

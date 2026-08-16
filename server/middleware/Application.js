@@ -7,6 +7,7 @@ const applicationSchema = new mongoose.Schema({
   role: { type: String, default: "" },
   ctc: { type: String, default: "" },
   priority: { type: String, enum: ["top", "normal", "backup"], default: "normal" },
+  eligibility: { type: String, enum: ["eligible", "not_eligible"], default: "eligible" },
   stage: {
     type: String,
     enum: ["Applied", "OA", "Tech 1", "Tech 2", "HR", "Offer", "Rejected"],
